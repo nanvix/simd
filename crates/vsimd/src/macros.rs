@@ -152,6 +152,7 @@ macro_rules! dispatch {
     (@resolve_static, "avx2", $($arg_name: ident),*) => {
         #[cfg(all(
             any(target_arch = "x86", target_arch = "x86_64"),
+            not(target_is_nanvix),
             target_feature = "avx2"
         ))]
         {
@@ -162,6 +163,7 @@ macro_rules! dispatch {
     (@resolve_static, "sse4.1", $($arg_name: ident),*) => {
         #[cfg(all(
             any(target_arch = "x86", target_arch = "x86_64"),
+            not(target_is_nanvix),
             target_feature = "sse4.1"
         ))]
         {
@@ -172,6 +174,7 @@ macro_rules! dispatch {
     (@resolve_static, "ssse3", $($arg_name: ident),*) => {
         #[cfg(all(
             any(target_arch = "x86", target_arch = "x86_64"),
+            not(target_is_nanvix),
             target_feature = "ssse3"
         ))]
         {
@@ -182,6 +185,7 @@ macro_rules! dispatch {
     (@resolve_static, "sse2", $($arg_name: ident),*) => {
         #[cfg(all(
             any(target_arch = "x86", target_arch = "x86_64"),
+            not(target_is_nanvix),
             target_feature = "sse2"
         ))]
         {
@@ -225,28 +229,28 @@ macro_rules! dispatch {
     };
 
     (@resolve_dynamic, "avx2") => {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), not(target_is_nanvix)))]
         if $crate::isa::AVX2::is_enabled() {
             return avx2;
         }
     };
 
     (@resolve_dynamic, "sse4.1") => {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), not(target_is_nanvix)))]
         if $crate::isa::SSE41::is_enabled() {
             return sse41;
         }
     };
 
     (@resolve_dynamic, "ssse3") => {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), not(target_is_nanvix)))]
         if $crate::isa::SSSE3::is_enabled() {
             return ssse3;
         }
     };
 
     (@resolve_dynamic, "sse2") => {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), not(target_is_nanvix)))]
         if $crate::isa::SSE2::is_enabled() {
             return sse2;
         }
@@ -307,7 +311,7 @@ macro_rules! dispatch {
         simd        = {$simd_fn:path},
         target      = {"avx2"},
     ) => {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), not(target_is_nanvix)))]
         #[inline]
         #[target_feature(enable = "avx2")]
         $vis unsafe fn avx2($($arg_name:$arg_type),*) -> $ret {
@@ -322,7 +326,7 @@ macro_rules! dispatch {
         simd        = {$simd_fn:path},
         target      = {"sse4.1"},
     ) => {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), not(target_is_nanvix)))]
         #[inline]
         #[target_feature(enable = "sse4.1")]
         $vis unsafe fn sse41($($arg_name:$arg_type),*) -> $ret {
@@ -337,7 +341,7 @@ macro_rules! dispatch {
         simd        = {$simd_fn:path},
         target      = {"ssse3"},
     ) => {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), not(target_is_nanvix)))]
         #[inline]
         #[target_feature(enable = "ssse3")]
         $vis unsafe fn ssse3($($arg_name:$arg_type),*) -> $ret {
@@ -352,7 +356,7 @@ macro_rules! dispatch {
         simd        = {$simd_fn:path},
         target      = {"sse2"},
     ) => {
-        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), not(target_is_nanvix)))]
         #[inline]
         #[target_feature(enable = "sse2")]
         $vis unsafe fn sse2($($arg_name:$arg_type),*) -> $ret {
