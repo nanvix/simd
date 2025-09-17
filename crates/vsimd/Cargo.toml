@@ -9,6 +9,7 @@ keywords = ["simd"]
 categories = ["no-std"]
 readme = "README.md"
 rust-version = "1.63"
+build = "build.rs"
 
 [package.metadata.docs.rs]
 all-features = true
